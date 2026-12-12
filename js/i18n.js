@@ -109,6 +109,7 @@
           casanogal: 'Sitio de muebles con tienda y fichas de producto.',
 
           marianarivas: 'Sitio de fotógrafa de bodas con galerías y paquetes.',
+          carlosfajardo: 'Sitio de fotografía en studio, con álbumes por sesión.',
           velmora: 'Sitio de pastelería con carrito y WhatsApp.',
           selene: 'Landing para hotel boutique y spa, con suites y reservas.'
         }
@@ -315,6 +316,7 @@
           casanogal: 'Furniture site with a shop and product pages.',
 
           marianarivas: 'Wedding photographer site with galleries and packages.',
+          carlosfajardo: 'Studio photography site with albums by session type.',
           velmora: 'Bakery site with cart and WhatsApp ordering.',
           selene: 'Boutique hotel and spa landing with booking.'
         }
