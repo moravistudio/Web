@@ -26,42 +26,7 @@
     }
   };
 
-  // Nivel 2 · Con pedido: el cliente elige y el bot arma el resumen
-  var pasteleria = {
-    titulo: 'Pastelería de ejemplo', sub: 'Chatbot con botones · arma el pedido',
-    pie: 'Ejemplo de Moravi Studio: negocio y precios inventados. No se envía nada a nadie.',
-    inicio: 'inicio', libre: false,
-    nodos: {
-      inicio: { t: '¡Hola! 👋 Soy el asistente de la Pastelería de ejemplo.\n¿Qué quieres pedir o consultar?', b: [
-        { l: 'Tortas', ir: 'tortas' }, { l: 'Cupcakes y postres', ir: 'postres' }, { l: 'Ver precios', ir: 'precios' },
-        { l: 'Horario y dirección', ir: 'horario' }, { l: 'Zonas de envío', ir: 'envios' }] },
-      precios: { t: 'Nuestros precios (inventados para la demostración):\n• Tortas: S/ 75 (8 porciones), S/ 120 (15 porciones) y S/ 185 (25 porciones)\n• Cupcakes, caja de 6: S/ 36\n• Cheesecake de fresa entero: S/ 70\n• Alfajores, caja de 12: S/ 30', b: [{ l: 'Pedir una torta', ir: 'tortas' }, MENU] },
-      horario: { t: '🕘 Atendemos de lunes a sábado, de 9:00 a 19:00. Domingos cerrado.\n\n📍 Av. Ejemplo 123, Lima (dirección inventada).', b: [{ l: 'Pedir una torta', ir: 'tortas' }, MENU] },
-      envios: { t: 'Entregamos a domicilio en Miraflores, San Isidro, Surco y San Borja (zonas inventadas). También puedes recoger tu pedido en la pastelería.', b: [{ l: 'Pedir una torta', ir: 'tortas' }, MENU] },
-      tortas: { t: 'Nuestras tortas (se hornean por encargo). ¿De qué sabor?', b: [
-        { l: 'Chocolate', set: { producto: 'Torta de chocolate' }, ir: 'tamano' },
-        { l: 'Vainilla con fresas', set: { producto: 'Torta de vainilla con fresas' }, ir: 'tamano' },
-        { l: 'Tres leches', set: { producto: 'Torta tres leches' }, ir: 'tamano' }, MENU] },
-      tamano: { t: 'Elegiste: {{producto}}.\n¿De qué tamaño la quieres?', b: [
-        { l: 'Pequeña (8 porciones) · S/ 75', set: { tam: 'Pequeña (8 porciones)', precio: 'S/ 75' }, ir: 'fecha' },
-        { l: 'Mediana (15 porciones) · S/ 120', set: { tam: 'Mediana (15 porciones)', precio: 'S/ 120' }, ir: 'fecha' },
-        { l: 'Grande (25 porciones) · S/ 185', set: { tam: 'Grande (25 porciones)', precio: 'S/ 185' }, ir: 'fecha' }] },
-      postres: { t: 'Cupcakes y postres disponibles:', b: [
-        { l: 'Cupcakes, caja de 6 · S/ 36', set: { producto: 'Cupcakes', tam: 'Caja de 6', precio: 'S/ 36' }, ir: 'fecha' },
-        { l: 'Cheesecake de fresa · S/ 70', set: { producto: 'Cheesecake de fresa', tam: 'Entero (10 porciones)', precio: 'S/ 70' }, ir: 'fecha' },
-        { l: 'Alfajores, caja de 12 · S/ 30', set: { producto: 'Alfajores', tam: 'Caja de 12', precio: 'S/ 30' }, ir: 'fecha' }, MENU] },
-      fecha: { t: '¿Para cuándo lo necesitas?\nTodo se prepara por encargo, con 24 horas de anticipación.', b: [
-        { l: 'Mañana', set: { fecha: 'Mañana' }, ir: 'entrega' }, { l: 'En 2 días', set: { fecha: 'En 2 días' }, ir: 'entrega' },
-        { l: 'En 3 días o más', set: { fecha: 'En 3 días o más' }, ir: 'entrega' }] },
-      entrega: { t: '¿Cómo te lo hacemos llegar?', b: [
-        { l: 'Envío a domicilio', set: { entrega: 'Envío a domicilio' }, ir: 'resumen' }, { l: 'Lo recojo en la pastelería', set: { entrega: 'Recojo en la pastelería' }, ir: 'resumen' }] },
-      resumen: { t: 'Listo, así quedó tu pedido:', caja: 'Tu pedido', cajaT: 'Pedido: {{producto}}\nTamaño: {{tam}}\nPrecio: {{precio}}\nPara: {{fecha}}\nEntrega: {{entrega}}', b: [
-        { l: 'Confirmar pedido', ir: 'confirmado' }, { l: 'Empezar de nuevo', ir: 'inicio' }] },
-      confirmado: { t: '✅ ¡Pedido anotado!\n\nEs un ejemplo: no se envió a nadie. En una pastelería real, el negocio recibiría el pedido completo, con la fecha de entrega, y no tendría que preguntarte nada más.', b: [{ l: 'Armar otro pedido', ir: 'inicio' }] }
-    }
-  };
-
-  // Nivel 3 · Conversacional: botones + reconoce palabras escritas + dice si está abierto
+  // Nivel 2 · Con pedido: botones + reconoce palabras escritas + arma el pedido
   var lavanderia = {
     titulo: 'Lavandería de ejemplo', sub: 'Chatbot con botones · entiende palabras',
     pie: 'Ejemplo de Moravi Studio: negocio y precios inventados. No se envía nada a nadie.',
@@ -90,12 +55,12 @@
       dia: { t: '¿Qué día te queda mejor?', b: [
         { l: 'Hoy', set: { dia: 'Hoy' }, ir: 'resumen' }, { l: 'Mañana', set: { dia: 'Mañana' }, ir: 'resumen' }, { l: 'Pasado mañana', set: { dia: 'Pasado mañana' }, ir: 'resumen' }] },
       resumen: { t: 'Esto es lo que anoté:', caja: 'Solicitud de recojo', cajaT: 'Servicio: {{servicio}}\nDistrito: {{distrito}}\nDía: {{dia}}', b: [
-        { l: 'Confirmar solicitud', ir: 'confirmado' }, { l: 'Empezar de nuevo', ir: 'inicio' }] },
-      confirmado: { t: '✅ ¡Solicitud anotada!\n\nEs un ejemplo: no se envió a nadie. En una lavandería real, el dueño recibiría este aviso y te confirmaría la hora del recojo.', b: [{ l: 'Hacer otra solicitud', ir: 'inicio' }] },
+        { l: 'Enviar por WhatsApp', ir: 'confirmado' }, { l: 'Empezar de nuevo', ir: 'inicio' }] },
+      confirmado: { t: '✅ ¡Solicitud anotada!\n\nEs un ejemplo: no se envió a nadie. En una lavandería real, este pedido le llegaría al WhatsApp del dueño, que te confirmaría la hora del recojo.', b: [{ l: 'Hacer otra solicitud', ir: 'inicio' }] },
       noentendi: { t: 'No estoy seguro de haber entendido 🙂 Este bot reconoce palabras como «precio», «horario», «recojo» o «zonas». Elige una opción:', b: [
         { l: 'Precios', ir: 'precios' }, { l: 'Horario', ir: 'horario' }, { l: 'Pedir recojo a domicilio', ir: 'servicio' }, { l: 'Zonas de cobertura', ir: 'cobertura' }] }
     }
   };
 
-  global.FLUJOS_DEMO = { belleza: belleza, pasteleria: pasteleria, lavanderia: lavanderia };
+  global.FLUJOS_DEMO = { belleza: belleza, lavanderia: lavanderia };
 })(window);

@@ -40,7 +40,7 @@
     .note{margin-top:10px;color:#5C6A7E;font-size:15px;max-width:700px;line-height:1.5}
     h2{font:700 clamp(22px,2.6vw,30px)/1.2 'Poppins',sans-serif;margin:54px 0 0}
     .grid + h2{margin-top:92px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
     .card{background:#fff;border:1px solid #dde5f0;border-radius:22px;padding:24px;box-shadow:0 8px 28px rgba(14,26,45,.07);display:flex;flex-direction:column}
     .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;color:#1E8CFF;background:rgba(30,140,255,.1);padding:4px 10px;border-radius:99px}
     .card h3{font:700 20px/1.2 'Poppins',sans-serif;margin-top:14px}
@@ -116,22 +116,15 @@
       <article class="card">
         <span class="tag">Nivel 1 · Informativo</span>
         <h3>Centro de belleza</h3>
-        <p>Contesta lo que más se pregunta, servicios, precios, horario y cómo reservar, sin que nadie del equipo tenga que responder.</p>
-        <div class="chips"><span>Servicios y precios</span><span>Horario</span><span>Guía para reservar</span></div>
+        <p>Contesta lo que más se pregunta, servicios, precios, horario y cómo reservar, y avisa si el local está abierto en ese momento.</p>
+        <div class="chips"><span>Servicios y precios</span><span>Horario</span><span>Estado del local</span><span>Guía para reservar</span></div>
         <button class="btn" type="button" data-flujo="belleza">Probar</button>
       </article>
       <article class="card">
         <span class="tag">Nivel 2 · Con pedido</span>
-        <h3>Pastelería</h3>
-        <p>El cliente elige torta o postre, tamaño, fecha y entrega, y el bot arma el pedido completo, listo para confirmar.</p>
-        <div class="chips"><span class="inc">Incluye todo el Nivel 1</span><span>Tortas y postres</span><span>Fecha de entrega</span><span>Resumen del pedido</span></div>
-        <button class="btn" type="button" data-flujo="pasteleria">Probar</button>
-      </article>
-      <article class="card">
-        <span class="tag">Nivel 3 · Conversacional</span>
         <h3>Lavandería a domicilio</h3>
-        <p>Entiende frases cortas como «¿cuánto cuesta?», avisa si el local está abierto y recibe la solicitud de recojo con distrito y día.</p>
-        <div class="chips"><span class="inc">Incluye todo el Nivel 2</span><span>Reconoce palabras</span><span>Estado del local</span><span>Recojo programado</span></div>
+        <p>Entiende frases cortas como «¿cuánto cuesta?», toma el pedido de recojo con distrito y día, y lo deja listo para enviarlo por WhatsApp.</p>
+        <div class="chips"><span class="inc">Incluye todo el Nivel 1</span><span>Reconoce palabras</span><span>Recojo programado</span><span>Resumen del pedido</span></div>
         <button class="btn" type="button" data-flujo="lavanderia">Probar</button>
       </article>
     </div>
@@ -147,25 +140,18 @@
     </div>
     <div class="grid">
       <article class="card">
-        <span class="tag">Nivel 4 · IA que responde</span>
+        <span class="tag">Nivel 3 · IA que responde</span>
         <h3>Academia de idiomas</h3>
         <p>Conversa con libertad: orienta sobre cursos, niveles, horarios y precios, y ayuda a decidir qué nivel le conviene a cada persona.</p>
         <div class="chips"><span>Responde con libertad</span><span>Orienta sobre niveles</span><span>Horarios y precios</span></div>
         <button class="btn" type="button" data-ia="academia">Probar</button>
       </article>
       <article class="card">
-        <span class="tag">Nivel 5 · IA que capta</span>
+        <span class="tag">Nivel 4 · IA que capta</span>
         <h3>Inmobiliaria</h3>
-        <p>Entiende qué busca el interesado, le sugiere propiedades y deja sus datos listos para que un asesor lo llame.</p>
-        <div class="chips"><span>Pregunta qué busca</span><span>Sugiere opciones</span><span>Deja sus datos</span></div>
+        <p>Entiende qué busca el interesado, le sugiere propiedades y anota sus datos o su pedido de visita para que un asesor lo llame.</p>
+        <div class="chips"><span class="inc">Incluye todo el Nivel 3</span><span>Sugiere opciones</span><span>Deja sus datos</span><span>Pide citas</span></div>
         <button class="btn" type="button" data-ia="inmobiliaria">Probar</button>
-      </article>
-      <article class="card">
-        <span class="tag">Nivel 6 · IA que recibe solicitudes</span>
-        <h3>Clínica dental</h3>
-        <p>Recibe la solicitud de cita con el tratamiento y el horario preferido, sin diagnosticar y avisando qué hacer ante una urgencia.</p>
-        <div class="chips"><span>Solicitud de cita</span><span>Sin diagnosticar</span><span>Aviso de urgencias</span></div>
-        <button class="btn" type="button" data-ia="dental">Probar</button>
       </article>
     </div>
 
@@ -252,9 +238,9 @@
     <div class="frame"><button class="x" type="button" id="cerrar" aria-label="Cerrar ejemplo">✕</button><div class="slot" id="slot"></div></div>
   </div>
 
-  <script src="../chatbot-ia/flujos-demo.js?v=2"></script>
+  <script src="../chatbot-ia/flujos-demo.js?v=3"></script>
   <script src="../chatbot-ia/chatbot-flujo.js?v=2"></script>
-  <script src="../js/chatbots-idioma.js?v=2"></script>
+  <script src="../js/chatbots-idioma.js?v=3"></script>
   <script>
     (function () {
       // En tu computadora el servidor de chatbots corre en el puerto 5190; en la web, en Railway
@@ -266,14 +252,12 @@
         academia: { cliente: 'demo-academia', titulo: 'Academia de idiomas de ejemplo', tituloEn: 'Example language academy', sub: 'Chatbot con IA · responde consultas', subEn: 'AI chatbot · answers questions',
           bienvenida: '¡Hola! 👋 Soy el asistente de la Academia de idiomas de ejemplo. Pregúntame por cursos, horarios, precios o qué nivel te conviene.', bienvenidaEn: 'Hi! 👋 I\'m the assistant of the example language academy. Ask me about courses, schedules, prices or which level suits you.' },
         inmobiliaria: { cliente: 'demo-inmobiliaria', titulo: 'Inmobiliaria de ejemplo', tituloEn: 'Example real estate agency', sub: 'Chatbot con IA · capta datos', subEn: 'AI chatbot · captures details',
-          bienvenida: '¡Hola! 👋 Soy el asistente de la Inmobiliaria de ejemplo. Cuéntame si buscas comprar o alquilar y te ayudo a encontrar algo.', bienvenidaEn: 'Hi! 👋 I\'m the assistant of the example real estate agency. Tell me if you want to buy or rent and I\'ll help you find something.' },
-        dental: { cliente: 'demo-dental', titulo: 'Clínica dental de ejemplo', tituloEn: 'Example dental clinic', sub: 'Chatbot con IA · solicitudes de cita', subEn: 'AI chatbot · appointment requests',
-          bienvenida: '¡Hola! 👋 Soy el asistente de la Clínica dental de ejemplo. Te cuento de los tratamientos y dejo tu solicitud de cita.', bienvenidaEn: 'Hi! 👋 I\'m the assistant of the example dental clinic. I can tell you about treatments and take your appointment request.' }
+          bienvenida: '¡Hola! 👋 Soy el asistente de la Inmobiliaria de ejemplo. Cuéntame si buscas comprar o alquilar y te ayudo a encontrar algo.', bienvenidaEn: 'Hi! 👋 I\'m the assistant of the example real estate agency. Tell me if you want to buy or rent and I\'ll help you find something.' }
       };
       // El inglés de los ejemplos de botones se descarga solo si la persona usa la página en inglés
       function conFlujos(cb) {
         if (ChatbotsIdioma.actual() !== 'en' || window.FLUJOS_DEMO_EN) return cb(ChatbotsIdioma.actual() === 'en' ? window.FLUJOS_DEMO_EN : window.FLUJOS_DEMO);
-        var x = document.createElement('script'); x.src = '../chatbot-ia/flujos-demo-en.js?v=1'; x.onload = function () { cb(window.FLUJOS_DEMO_EN); }; x.onerror = function () { cb(window.FLUJOS_DEMO); }; document.head.appendChild(x);
+        var x = document.createElement('script'); x.src = '../chatbot-ia/flujos-demo-en.js?v=2'; x.onload = function () { cb(window.FLUJOS_DEMO_EN); }; x.onerror = function () { cb(window.FLUJOS_DEMO); }; document.head.appendChild(x);
       }
 
       // chat flotante con IA de Moravi Studio

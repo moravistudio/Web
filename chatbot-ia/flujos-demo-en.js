@@ -27,42 +27,7 @@
     }
   };
 
-  // Level 2 · With orders: the customer chooses and the bot builds the summary
-  var pasteleria = {
-    ui: UI, titulo: 'Example bakery', sub: 'Button chatbot · builds the order',
-    pie: 'Moravi Studio example: made-up business and prices. Nothing is sent to anyone.',
-    inicio: 'inicio', libre: false,
-    nodos: {
-      inicio: { t: 'Hi! 👋 I\'m the assistant of the example bakery.\nWhat would you like to order or ask about?', b: [
-        { l: 'Cakes', ir: 'tortas' }, { l: 'Cupcakes and desserts', ir: 'postres' }, { l: 'See prices', ir: 'precios' },
-        { l: 'Hours and address', ir: 'horario' }, { l: 'Delivery areas', ir: 'envios' }] },
-      precios: { t: 'Our prices (made up for the demonstration):\n• Cakes: S/ 75 (8 servings), S/ 120 (15 servings) and S/ 185 (25 servings)\n• Cupcakes, box of 6: S/ 36\n• Whole strawberry cheesecake: S/ 70\n• Alfajores, box of 12: S/ 30', b: [{ l: 'Order a cake', ir: 'tortas' }, MENU] },
-      horario: { t: '🕘 We\'re open Monday to Saturday, 9:00 to 19:00. Closed on Sundays.\n\n📍 123 Example Ave., Lima (made-up address).', b: [{ l: 'Order a cake', ir: 'tortas' }, MENU] },
-      envios: { t: 'We deliver to your door in Miraflores, San Isidro, Surco and San Borja (made-up areas). You can also pick up your order at the bakery.', b: [{ l: 'Order a cake', ir: 'tortas' }, MENU] },
-      tortas: { t: 'Our cakes (baked to order). Which flavor?', b: [
-        { l: 'Chocolate', set: { producto: 'Chocolate cake' }, ir: 'tamano' },
-        { l: 'Vanilla with strawberries', set: { producto: 'Vanilla cake with strawberries' }, ir: 'tamano' },
-        { l: 'Tres leches', set: { producto: 'Tres leches cake' }, ir: 'tamano' }, MENU] },
-      tamano: { t: 'You chose: {{producto}}.\nWhat size do you want?', b: [
-        { l: 'Small (8 servings) · S/ 75', set: { tam: 'Small (8 servings)', precio: 'S/ 75' }, ir: 'fecha' },
-        { l: 'Medium (15 servings) · S/ 120', set: { tam: 'Medium (15 servings)', precio: 'S/ 120' }, ir: 'fecha' },
-        { l: 'Large (25 servings) · S/ 185', set: { tam: 'Large (25 servings)', precio: 'S/ 185' }, ir: 'fecha' }] },
-      postres: { t: 'Available cupcakes and desserts:', b: [
-        { l: 'Cupcakes, box of 6 · S/ 36', set: { producto: 'Cupcakes', tam: 'Box of 6', precio: 'S/ 36' }, ir: 'fecha' },
-        { l: 'Strawberry cheesecake · S/ 70', set: { producto: 'Strawberry cheesecake', tam: 'Whole (10 servings)', precio: 'S/ 70' }, ir: 'fecha' },
-        { l: 'Alfajores, box of 12 · S/ 30', set: { producto: 'Alfajores', tam: 'Box of 12', precio: 'S/ 30' }, ir: 'fecha' }, MENU] },
-      fecha: { t: 'When do you need it?\nEverything is made to order, with 24 hours\' notice.', b: [
-        { l: 'Tomorrow', set: { fecha: 'Tomorrow' }, ir: 'entrega' }, { l: 'In 2 days', set: { fecha: 'In 2 days' }, ir: 'entrega' },
-        { l: 'In 3 days or more', set: { fecha: 'In 3 days or more' }, ir: 'entrega' }] },
-      entrega: { t: 'How should we get it to you?', b: [
-        { l: 'Home delivery', set: { entrega: 'Home delivery' }, ir: 'resumen' }, { l: 'I\'ll pick it up at the bakery', set: { entrega: 'Bakery pickup' }, ir: 'resumen' }] },
-      resumen: { t: 'Done, here\'s your order:', caja: 'Your order', cajaT: 'Order: {{producto}}\nSize: {{tam}}\nPrice: {{precio}}\nFor: {{fecha}}\nDelivery: {{entrega}}', b: [
-        { l: 'Confirm order', ir: 'confirmado' }, { l: 'Start over', ir: 'inicio' }] },
-      confirmado: { t: '✅ Order noted!\n\nThis is an example: nothing was sent to anyone. In a real bakery, the business would receive the complete order, with the delivery date, and wouldn\'t have to ask you anything else.', b: [{ l: 'Build another order', ir: 'inicio' }] }
-    }
-  };
-
-  // Level 3 · Conversational: buttons + recognizes typed words + says whether it's open
+  // Level 2 · With orders: buttons + recognizes typed words + builds the order
   var lavanderia = {
     ui: UI, titulo: 'Example laundry service', sub: 'Button chatbot · understands words',
     pie: 'Moravi Studio example: made-up business and prices. Nothing is sent to anyone.',
@@ -91,12 +56,12 @@
       dia: { t: 'Which day suits you best?', b: [
         { l: 'Today', set: { dia: 'Today' }, ir: 'resumen' }, { l: 'Tomorrow', set: { dia: 'Tomorrow' }, ir: 'resumen' }, { l: 'Day after tomorrow', set: { dia: 'Day after tomorrow' }, ir: 'resumen' }] },
       resumen: { t: 'Here\'s what I noted:', caja: 'Pickup request', cajaT: 'Service: {{servicio}}\nDistrict: {{distrito}}\nDay: {{dia}}', b: [
-        { l: 'Confirm request', ir: 'confirmado' }, { l: 'Start over', ir: 'inicio' }] },
-      confirmado: { t: '✅ Request noted!\n\nThis is an example: nothing was sent to anyone. In a real laundry service, the owner would receive this notice and confirm the pickup time with you.', b: [{ l: 'Make another request', ir: 'inicio' }] },
+        { l: 'Send by WhatsApp', ir: 'confirmado' }, { l: 'Start over', ir: 'inicio' }] },
+      confirmado: { t: '✅ Request noted!\n\nThis is an example: nothing was sent to anyone. In a real laundry service, this order would reach the owner\'s WhatsApp, and they would confirm the pickup time with you.', b: [{ l: 'Make another request', ir: 'inicio' }] },
       noentendi: { t: 'I\'m not sure I understood 🙂 This bot recognizes words like “price”, “hours”, “pickup” or “areas”. Pick an option:', b: [
         { l: 'Prices', ir: 'precios' }, { l: 'Hours', ir: 'horario' }, { l: 'Request home pickup', ir: 'servicio' }, { l: 'Coverage areas', ir: 'cobertura' }] }
     }
   };
 
-  global.FLUJOS_DEMO_EN = { belleza: belleza, pasteleria: pasteleria, lavanderia: lavanderia };
+  global.FLUJOS_DEMO_EN = { belleza: belleza, lavanderia: lavanderia };
 })(window);
