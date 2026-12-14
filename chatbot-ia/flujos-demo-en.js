@@ -22,7 +22,7 @@
       unas: { t: 'Nails and brows:\n• Manicure: S/ 35\n• Pedicure: S/ 45\n• Brow shaping: S/ 25\n\n(Prices made up for the demonstration)', b: [
         { l: 'See hair', ir: 'cabello' }, { l: 'How to book', ir: 'reservar' }, MENU] },
       horario: { t: '🕘 We\'re open Monday to Saturday, 9:00 to 20:00. Closed on Sundays.\n\n📍 123 Example Ave., Lima (made-up address).', b: [{ l: 'How to book', ir: 'reservar' }, MENU] },
-      reservar: { t: 'Booking is simple: reception only needs to know which service you want and which day suits you.\n\nIn this example there is no reception; in your business, the bot would receive those details.', b: [
+      reservar: { t: 'Booking is simple: reception only needs to know which service you want and which day suits you.\n\nIn this example there is no reception; in your business, your WhatsApp or phone number would appear here for booking.', b: [
         { l: 'See hair services', ir: 'cabello' }, { l: 'See nails and brows', ir: 'unas' }, MENU] }
     }
   };
@@ -33,12 +33,14 @@
     pie: 'Moravi Studio example: made-up business and prices. Nothing is sent to anyone.',
     inicio: 'inicio', libre: true, horario: { dias: [1, 2, 3, 4, 5, 6], desde: 8, hasta: 20 },
     palabras: [
-      { k: ['price', 'prices', 'cost', 'costs', 'how much', 'rate', 'rates', 'fee', 'fees', 'precio', 'cuesta'], ir: 'precios' },
+      { k: ['price', 'prices', 'cost', 'costs', 'how much', 'rate', 'rates', 'fee', 'fees', 'precio', 'cuesta', 'kilo'], ir: 'precios' },
       { k: ['hours', 'hour', 'open', 'opens', 'opening', 'close', 'closes', 'closing', 'closed', 'schedule', 'what time', 'horario', 'abierto'], ir: 'horario' },
       { k: ['pickup', 'pick up', 'collect', 'delivery', 'deliver', 'order', 'orders', 'book', 'booking', 'service', 'services', 'recojo', 'pedir'], ir: 'servicio' },
-      { k: ['district', 'districts', 'area', 'areas', 'zone', 'zones', 'coverage', 'where', 'distrito', 'zona', 'cobertura'], ir: 'cobertura' },
-      { k: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'hola', 'buenas'], ir: 'inicio' },
-      { k: ['sneaker', 'sneakers', 'shoes', 'shoe', 'duvet', 'duvets', 'comforter', 'comforters', 'curtain', 'curtains', 'coat', 'coats', 'jacket', 'jackets', 'zapatilla', 'edredon'], ir: 'especiales' }
+      { k: ['district', 'districts', 'area', 'areas', 'zone', 'zones', 'coverage', 'where', 'distrito', 'zona', 'cobertura', 'miraflores', 'san isidro', 'surco', 'san borja'], ir: 'cobertura' },
+      { k: ['sneaker', 'sneakers', 'shoes', 'shoe', 'duvet', 'duvets', 'comforter', 'comforters', 'curtain', 'curtains', 'coat', 'coats', 'jacket', 'jackets', 'zapatilla', 'edredon'], ir: 'especiales' },
+      { k: ['iron', 'ironing', 'ironed', 'planchado'], ir: 'precios' },
+      { k: ['wash', 'washing', 'washed', 'laundry', 'clothes', 'lavar', 'ropa'], ir: 'servicio' },
+      { k: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'hola', 'buenas'], ir: 'inicio' }
     ],
     nodos: {
       inicio: { t: 'Hi! 👋 I\'m the assistant of the example laundry service.\n{{abierto}}\nPick an option or type your question (for example: “how much does it cost?” or “what time do you close?”).', b: [

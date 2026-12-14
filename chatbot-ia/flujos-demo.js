@@ -21,7 +21,7 @@
       unas: { t: 'Uñas y cejas:\n• Manicure: S/ 35\n• Pedicure: S/ 45\n• Diseño de cejas: S/ 25\n\n(Precios inventados para la demostración)', b: [
         { l: 'Ver cabello', ir: 'cabello' }, { l: 'Cómo reservar', ir: 'reservar' }, MENU] },
       horario: { t: '🕘 Abrimos de lunes a sábado, de 9:00 a 20:00. Los domingos descansamos.\n\n📍 Av. Ejemplo 123, Lima (dirección inventada).', b: [{ l: 'Cómo reservar', ir: 'reservar' }, MENU] },
-      reservar: { t: 'Reservar es simple: la recepción solo necesita saber qué servicio quieres y qué día te acomoda.\n\nEn este ejemplo no hay recepción; en tu negocio, el bot recibiría esos datos.', b: [
+      reservar: { t: 'Reservar es simple: la recepción solo necesita saber qué servicio quieres y qué día te acomoda.\n\nEn este ejemplo no hay recepción; en tu negocio, aquí aparecería tu WhatsApp o teléfono para reservar.', b: [
         { l: 'Ver servicios de cabello', ir: 'cabello' }, { l: 'Ver uñas y cejas', ir: 'unas' }, MENU] }
     }
   };
@@ -32,12 +32,14 @@
     pie: 'Ejemplo de Moravi Studio: negocio y precios inventados. No se envía nada a nadie.',
     inicio: 'inicio', libre: true, horario: { dias: [1, 2, 3, 4, 5, 6], desde: 8, hasta: 20 },
     palabras: [
-      { k: ['precio', 'precios', 'cuesta', 'cuestan', 'cuanto cuesta', 'cuanto cobran', 'cuanto sale', 'cuanto vale', 'tarifa', 'tarifas', 'costo', 'costos', 'valor'], ir: 'precios' },
+      { k: ['precio', 'precios', 'cuesta', 'cuestan', 'cuanto cuesta', 'cuanto cobran', 'cuanto sale', 'cuanto vale', 'tarifa', 'tarifas', 'costo', 'costos', 'valor', 'kilo'], ir: 'precios' },
       { k: ['horario', 'horarios', 'hora', 'horas', 'abierto', 'abiertos', 'atienden', 'atencion', 'abren', 'abre', 'cierran', 'cierra'], ir: 'horario' },
       { k: ['recojo', 'recojos', 'recoger', 'recogen', 'recojan', 'recoja', 'domicilio', 'delivery', 'pedido', 'pedidos', 'pedir', 'servicio', 'servicios'], ir: 'servicio' },
-      { k: ['distrito', 'distritos', 'zona', 'zonas', 'cobertura', 'llegan', 'llegar', 'donde'], ir: 'cobertura' },
-      { k: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches'], ir: 'inicio' },
-      { k: ['zapatilla', 'zapatillas', 'edredon', 'edredones', 'cortina', 'cortinas', 'casaca', 'casacas', 'abrigo', 'abrigos'], ir: 'especiales' }
+      { k: ['distrito', 'distritos', 'zona', 'zonas', 'cobertura', 'llegan', 'llegar', 'donde', 'miraflores', 'san isidro', 'surco', 'san borja'], ir: 'cobertura' },
+      { k: ['zapatilla', 'zapatillas', 'edredon', 'edredones', 'cortina', 'cortinas', 'casaca', 'casacas', 'abrigo', 'abrigos'], ir: 'especiales' },
+      { k: ['planchado', 'planchar', 'planchan', 'plancha', 'planchada'], ir: 'precios' },
+      { k: ['lavar', 'lavado', 'lavada', 'lavan', 'lava', 'ropa'], ir: 'servicio' },
+      { k: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches'], ir: 'inicio' }
     ],
     nodos: {
       inicio: { t: '¡Hola! 👋 Soy el asistente de la Lavandería de ejemplo.\n{{abierto}}\nElige una opción o escríbeme tu pregunta (por ejemplo: «¿cuánto cuesta?» o «¿hasta qué hora atienden?»).', b: [

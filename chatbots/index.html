@@ -238,8 +238,8 @@
     <div class="frame"><button class="x" type="button" id="cerrar" aria-label="Cerrar ejemplo">✕</button><div class="slot" id="slot"></div></div>
   </div>
 
-  <script src="../chatbot-ia/flujos-demo.js?v=3"></script>
-  <script src="../chatbot-ia/chatbot-flujo.js?v=2"></script>
+  <script src="../chatbot-ia/flujos-demo.js?v=4"></script>
+  <script src="../chatbot-ia/chatbot-flujo.js?v=3"></script>
   <script src="../js/chatbots-idioma.js?v=3"></script>
   <script>
     (function () {
@@ -257,7 +257,7 @@
       // El inglés de los ejemplos de botones se descarga solo si la persona usa la página en inglés
       function conFlujos(cb) {
         if (ChatbotsIdioma.actual() !== 'en' || window.FLUJOS_DEMO_EN) return cb(ChatbotsIdioma.actual() === 'en' ? window.FLUJOS_DEMO_EN : window.FLUJOS_DEMO);
-        var x = document.createElement('script'); x.src = '../chatbot-ia/flujos-demo-en.js?v=2'; x.onload = function () { cb(window.FLUJOS_DEMO_EN); }; x.onerror = function () { cb(window.FLUJOS_DEMO); }; document.head.appendChild(x);
+        var x = document.createElement('script'); x.src = '../chatbot-ia/flujos-demo-en.js?v=3'; x.onload = function () { cb(window.FLUJOS_DEMO_EN); }; x.onerror = function () { cb(window.FLUJOS_DEMO); }; document.head.appendChild(x);
       }
 
       // chat flotante con IA de Moravi Studio
