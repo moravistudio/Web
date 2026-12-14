@@ -24,6 +24,21 @@
     return false;
   }
 
+  // ¿Lo escrito es una de las opciones que se están ofreciendo? Solo en pasos de elegir, y con respuestas cortas («en Surco», «mañana»)
+  var UNIONES = { y: 1, and: 1, mas: 1, plus: 1, con: 1, with: 1 };
+  function sinUniones(a) { return a.filter(function (w) { return !UNIONES[w]; }); }
+  function opcionEscrita(nodo, texto) {
+    if (!nodo || !nodo.b || texto.indexOf('?') >= 0) return null;
+    var q = sinUniones(palabrasDe(texto)); if (q.indexOf('no') >= 0 || q.indexOf('not') >= 0) return null;
+    var mejor = null, largo = 0;
+    nodo.b.forEach(function (bt) {
+      if (!bt.set) return;
+      var l = sinUniones(palabrasDe(bt.l));
+      if (l.length > largo && q.length <= l.length + 3 && contiene(q, l.join(' '))) { mejor = bt; largo = l.length; }
+    });
+    return mejor;
+  }
+
   // ¿Abierto ahora? según el horario del flujo, en hora de Lima
   function abiertoAhora(h, ui) {
     if (!h) return '';
@@ -36,7 +51,7 @@
 
   function mount(o) {
     var f = o.flujo, cont = o.contenedor; if (!f || !cont) return null;
-    var vars = {}, busy = false, ui = f.ui || {};
+    var vars = {}, busy = false, actual = '', ui = f.ui || {};
     var root = el('div', 'msia-root msia-embed is-open'), win = el('div', 'msia-win'), list = el('div', 'msia-msgs'), foot = el('div', 'msia-foot', f.pie || 'Demo de Moravi Studio: no se envía nada a nadie.');
     var head = el('div', 'msia-head'), t = el('b'), sub = el('small', null, f.sub || 'Chatbot de botones'); t.appendChild(document.createTextNode(f.titulo || 'Asistente')); t.appendChild(sub);
     var nuevo = el('button', 'msia-icon-btn', '↻'); nuevo.type = 'button'; nuevo.title = ui.nuevo || 'Nueva conversación'; nuevo.setAttribute('aria-label', ui.nuevo || 'Nueva conversación');
@@ -57,7 +72,7 @@
 
     function mostrar(id) {
       var n = f.nodos[id]; if (!n) return;
-      busy = true; typing(true);
+      actual = id; busy = true; typing(true);
       setTimeout(function () {
         typing(false); addBot(n.t);
         if (n.caja) { // el «mensaje» que le llegaría al negocio, en una caja aparte
@@ -81,6 +96,8 @@
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault(); var v = input.value.trim(); if (!v || busy) return; input.value = ''; limpiarBotones(); addMe(v);
+        var opcion = opcionEscrita(f.nodos[actual], v);
+        if (opcion) { Object.keys(opcion.set).forEach(function (k) { vars[k] = opcion.set[k]; }); mostrar(opcion.ir); return; }
         var q = palabrasDe(v), destino = null;
         (f.palabras || []).some(function (p) { return p.k.some(function (k) { if (contiene(q, k)) { destino = p.ir; return true; } return false; }); });
         mostrar(destino || 'noentendi');
